@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0e0e10;
+      color: #efeff1;
+    }
+    h1 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .brand-link {
+      text-decoration: none;
+      background: linear-gradient(90deg, #9146ff, #53fc18);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-link:hover { opacity: 0.85; }
+    .subtitle {
+      font-size: 11px;
+      color: #adadb8;
+      margin-bottom: 12px;
+    }
+    .subtitle em {
+      font-style: normal;
+      font-weight: 600;
+    }
+    .setup {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #18181b;
+      border: 1px solid #2f2f35;
+    }
+    .setup h2 {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #efeff1;
+    }
+    .setup ol {
+      margin-left: 18px;
+      font-size: 11px;
+      color: #adadb8;
+      line-height: 1.5;
+    }
+    .setup li { margin-bottom: 6px; }
+    .setup code {
+      font-size: 10px;
+      background: #0e0e10;
+      padding: 1px 4px;
+      border-radius: 4px;
+      color: #c4b5fd;
+      word-break: break-all;
+    }
+    #openAccessibility {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 1px solid #9146ff;
+      border-radius: 6px;
+      background: transparent;
+      color: #c4b5fd;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #openAccessibility:hover { background: rgba(145, 70, 255, 0.12); }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .row label { cursor: pointer; }
+    input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: #9146ff;
+      cursor: pointer;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #adadb8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12px 0 8px;
+    }
+    #popout {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #2f2f35;
+      color: #efeff1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #popout:hover { background: #3f3f46; }
+    .hint {
+      font-size: 10px;
+      color: #71717a;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: #18181b;
+      color: #adadb8;
+      line-height: 1.4;
+    }
+    .status.ok { color: #00f593; }
+  </style>
+</head>
+<body>
+  <h1><a class="brand-link" href="https://x.com/danisnearby" target="_blank" rel="noopener noreferrer">StreamLine</a> Player</h1>
+  <div class="subtitle">Made by <a class="brand-link" href="https://x.com/danisnearby" target="_blank" rel="noopener noreferrer"><em>StreamLine</em></a></div>
+
+  <div class="setup">
+    <h2>Captions &amp; translate</h2>
+    <ol>
+      <li>Open <code>chrome://settings/accessibility</code></li>
+      <li>Turn on <strong>Live Caption</strong> and/or <strong>Live Translate</strong></li>
+      <li>Enable <strong>Replace player</strong> below for StreamLine Player</li>
+    </ol>
+    <button id="openAccessibility" type="button">Open caption settings</button>
+  </div>
+
+  <div class="section-label">Player</div>
+  <div class="row">
+    <label for="replacePlayer">Replace player</label>
+    <input type="checkbox" id="replacePlayer" />
+  </div>
+
+  <div class="section-label">Optional</div>
+  <button id="popout" type="button">Pop out video (PiP window)</button>
+  <p class="hint">You can also use the pop-out button on StreamLine Player.</p>
+
+  <div class="status" id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
